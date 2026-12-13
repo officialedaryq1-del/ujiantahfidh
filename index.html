@@ -1520,7 +1520,7 @@
         });
 
         // ==========================================
-        // FITUR: IMPORT EXCEL (SHEET MAILING)
+        // FITUR: IMPORT EXCEL (SHEET MAILING - FORMAT pertama.xlsx)
         // ==========================================
         let parsedExcelWorkbook = null;
         let parsedMailingRecords = [];
@@ -1529,34 +1529,79 @@
         const excelSheetSelect = document.getElementById('excelSheetSelect');
         const btnImportExcelNilai = document.getElementById('btnImportExcelNilai');
 
+        function getMailingHeaders164() {
+            const headers = [
+                "NISQ", "Nama", "Kelas", "Semester", "Tahun_Pelajaran", "Wali_Halaqoh",
+                "Materi_Juz_Awal", "Materi_Pojok_Awal", "Materi_Juz_Akhir", "Materi_Pojok_Akhir",
+                "Hasil_Mulai_Juz", "Hasil_Mulai_Pojok", "Hasil_Sampai_Juz", "Hasil_Sampai_Pojok",
+                "Capaian_Materi", "Jml_Juz_Belum", "Ket_Juz_Belum",
+                "Yanbua_Materi", "Yanbua_Nilai",
+                "Akhlak_Sikap", "Akhlak_Kerajinan", "Akhlak_Kerapian",
+                "Sakit_Izin", "Tidak_Setor", "Tanpa_Keterangan", "Pertemuan_Efektif",
+                "Target_Keterangan", "Target_Status", "Nasihat"
+            ];
+            for (let b = 1; b <= 5; b++) {
+                headers.push(`Bulan_${b}`, `Juz_Bln_${b}`, `Pojok_Bln_${b}`);
+            }
+            for (let j = 1; j <= 30; j++) {
+                headers.push(`Juz_${j}_Nilai`, `Juz_${j}_Tilawah`, `Juz_${j}_Tajwid`, `Juz_${j}_Makhroj`);
+            }
+            return headers;
+        }
+
         document.getElementById('btnDownloadNilaiTemplate').addEventListener('click', () => {
             if (typeof XLSX === 'undefined') return showToast("Library Excel belum siap.", "bg-red-600");
-            const headers = [
-                "NISQ", "Nama Santri", "Kelas", "Wali Halaqoh", "Tahun Pelajaran", "Semester",
-                "Juz Awal", "Pojok Awal", "Juz Akhir", "Pojok Akhir",
-                "Mulai Juz", "Mulai Pojok", "Sampai Juz", "Sampai Pojok", "Capaian Materi",
-                "Jml Juz Belum", "Ket Juz Belum",
-                "Juz 1", "Juz 2", "Juz 3", "Juz 4", "Juz 5",
-                "Tilawah", "Tajwid", "Makhroj",
-                "Materi Yanbua", "Nilai Yanbua",
-                "Sikap", "Kerajinan", "Kerapian",
-                "Sakit", "Tidak Setor", "Tanpa Ket", "Efektif",
-                "Target Ziadah", "Status Target", "Nasihat"
-            ];
-            const sample = [
-                "23.00864", "Faqih Zain Nur Ibrahim Al Asrori", "9C", "Ust. Abdul Ghofur, S.Pd.", "2025/2026 M.", "GENAP",
-                4, 1, 12, 20,
-                4, 1, 12, 20, "B",
-                0, "-",
-                "", "", "", 98, 94,
-                "B", "B", "B",
-                "Yanbu'a Jilid 7 (Bab Hukum Mad)", 82,
-                "B", "B", "B",
-                4, 0, 0, 235,
-                "Kelas 9 : Juz 15 Pojok 3", "Tercapai", "Jaga dan tingkatkan kualitas hafalanmu!"
-            ];
+
+            const headers = getMailingHeaders164();
+            const sampleRow = new Array(headers.length).fill("");
+            const sampleMap = {
+                "NISQ": "23.00864",
+                "Nama": "AESHAR YUSUF ATHALAH",
+                "Kelas": 7,
+                "Semester": "GASAL",
+                "Tahun_Pelajaran": "2026/2027 M.",
+                "Wali_Halaqoh": "Ust. Abdul Ghofur, S.Pd.",
+                "Materi_Juz_Awal": 4,
+                "Materi_Pojok_Awal": 1,
+                "Materi_Juz_Akhir": 12,
+                "Materi_Pojok_Akhir": 20,
+                "Hasil_Mulai_Juz": 4,
+                "Hasil_Mulai_Pojok": 1,
+                "Hasil_Sampai_Juz": 12,
+                "Hasil_Sampai_Pojok": 20,
+                "Capaian_Materi": "B",
+                "Jml_Juz_Belum": 0,
+                "Ket_Juz_Belum": "-",
+                "Yanbua_Materi": "Yanbu'a Jilid 7 (Bab Hukum Mad)",
+                "Yanbua_Nilai": 82,
+                "Akhlak_Sikap": "B",
+                "Akhlak_Kerajinan": "B",
+                "Akhlak_Kerapian": "B",
+                "Sakit_Izin": 4,
+                "Tidak_Setor": 0,
+                "Tanpa_Keterangan": 0,
+                "Pertemuan_Efektif": 235,
+                "Target_Keterangan": "Standart Minimum Target Ziadah per 10 Mei 2026 Kelas 9 : Juz 15 Pojok 3",
+                "Target_Status": "Tercapai",
+                "Nasihat": "Jaga dan tingkatkan kualitas hafalanmu!",
+                "Bulan_1": "Januari", "Juz_Bln_1": 16, "Pojok_Bln_1": 15,
+                "Bulan_2": "Februari", "Juz_Bln_2": 17, "Pojok_Bln_2": 5,
+                "Bulan_3": "Maret", "Juz_Bln_3": 17, "Pojok_Bln_3": 13,
+                "Bulan_4": "April", "Juz_Bln_4": 17, "Pojok_Bln_4": 17,
+                "Bulan_5": "Mei", "Juz_Bln_5": 17, "Pojok_Bln_5": 17,
+                "Juz_4_Nilai": 98, "Juz_4_Tilawah": "B", "Juz_4_Tajwid": "B", "Juz_4_Makhroj": "B",
+                "Juz_5_Nilai": 94, "Juz_5_Tilawah": "C", "Juz_5_Tajwid": "C", "Juz_5_Makhroj": "C"
+            };
+
+            headers.forEach((h, idx) => {
+                if (Object.prototype.hasOwnProperty.call(sampleMap, h)) {
+                    sampleRow[idx] = sampleMap[h];
+                }
+            });
+
             const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet([headers, sample]);
+            const ws = XLSX.utils.aoa_to_sheet([headers, sampleRow]);
+            if (ws['A2']) ws['A2'].t = 's';
             XLSX.utils.book_append_sheet(wb, ws, "mailing");
             XLSX.writeFile(wb, "Template_Input_Nilai_Mailing.xlsx");
         });
@@ -1573,7 +1618,6 @@
                     excelSheetSelect.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
                     excelSheetSelect.disabled = false;
 
-                    // Otomatis pilih sheet bernama 'mailing' jika ada
                     const mailingSheet = names.find(n => n.trim().toLowerCase() === 'mailing') || names[0];
                     if (mailingSheet) {
                         excelSheetSelect.value = mailingSheet;
@@ -1612,7 +1656,7 @@
 
             rawRows.forEach(row => {
                 const idSantri = findColValue(row, ['nisq', 'noujian', 'nomorujian', 'nomorpeserta', 'idsantri', 'id']);
-                const nama = findColValue(row, ['namasantri', 'nama', 'namalengkap']);
+                const nama = findColValue(row, ['nama', 'namasantri', 'namalengkap']);
                 if (!idSantri && !nama) return;
 
                 const finalId = idSantri || nama.toLowerCase().replace(/\s+/g, '_');
@@ -1621,10 +1665,10 @@
                 const thnPelajaran = findColValue(row, ['tahunpelajaran', 'tahun', 'thnpelajaran']);
                 const semester = findColValue(row, ['semester', 'smt']);
 
-                const juzAwal = parseInt(findColValue(row, ['juzawal', 'awaljuz', 'awalbacajuz'])) || 0;
-                const pojokAwal = findColValue(row, ['pojokawal', 'awalpojok', 'awalbacapojok']);
-                const juzAkhir = parseInt(findColValue(row, ['juzakhir', 'akhirjuz', 'akhirbacajuz'])) || 0;
-                const pojokAkhir = findColValue(row, ['pojokakhir', 'akhirpojok', 'akhirbacapojok']);
+                const juzAwal = parseInt(findColValue(row, ['materijuzawal', 'juzawal', 'awaljuz', 'awalbacajuz'])) || 0;
+                const pojokAwal = findColValue(row, ['materipojokawal', 'pojokawal', 'awalpojok', 'awalbacapojok']);
+                const juzAkhir = parseInt(findColValue(row, ['materijuzakhir', 'juzakhir', 'akhirjuz', 'akhirbacajuz'])) || 0;
+                const pojokAkhir = findColValue(row, ['materipojokakhir', 'pojokakhir', 'akhirpojok', 'akhirbacapojok']);
 
                 const globalTilawah = findColValue(row, ['tilawah']);
                 const globalTajwid = findColValue(row, ['tajwid']);
@@ -1632,10 +1676,10 @@
 
                 const juzDetails = {};
                 for (let j = 1; j <= 30; j++) {
-                    const val = findColValue(row, [`juz${j}`, `nilaijuz${j}`, `j${j}`, `${j}`]);
-                    const til = findColValue(row, [`tilawah${j}`, `tilawahjuz${j}`, `til${j}`]) || globalTilawah;
-                    const taj = findColValue(row, [`tajwid${j}`, `tajwidjuz${j}`, `taj${j}`]) || globalTajwid;
-                    const makh = findColValue(row, [`makhroj${j}`, `makhrojjuz${j}`, `makh${j}`]) || globalMakhroj;
+                    const val = findColValue(row, [`juz${j}nilai`, `juz${j}`, `nilaijuz${j}`, `j${j}`]);
+                    const til = findColValue(row, [`juz${j}tilawah`, `tilawah${j}`, `tilawahjuz${j}`, `til${j}`]) || globalTilawah;
+                    const taj = findColValue(row, [`juz${j}tajwid`, `tajwid${j}`, `tajwidjuz${j}`, `taj${j}`]) || globalTajwid;
+                    const makh = findColValue(row, [`juz${j}makhroj`, `makhroj${j}`, `makhrojjuz${j}`, `makh${j}`]) || globalMakhroj;
 
                     if (val !== '') {
                         detectedJuzSet.add(`Juz ${j}`);
@@ -1649,11 +1693,21 @@
                     }
                 }
 
-                const yanbuaMateri = findColValue(row, ['materiyanbua', 'yanbuamateri', 'yanbua']);
-                const yanbuaNilai = findColValue(row, ['nilaiyanbua', 'yanbuanilai']);
-                const akhlakSikap = findColValue(row, ['sikap', 'kelakuan', 'kelakuansikap', 'akhlaksikap']) || '-';
-                const akhlakKerajinan = findColValue(row, ['kerajinan', 'akhlakkerajinan']) || '-';
-                const akhlakKerapian = findColValue(row, ['kerapian', 'akhlakkerapian']) || '-';
+                const bulanan = [];
+                for (let b = 1; b <= 5; b++) {
+                    const blnNama = findColValue(row, [`bulan${b}`, `bln${b}`]);
+                    const blnJuz = findColValue(row, [`juzbln${b}`, `juzbulan${b}`]);
+                    const blnPojok = findColValue(row, [`pojokbln${b}`, `pojokbulan${b}`]);
+                    if (blnNama || blnJuz || blnPojok) {
+                        bulanan.push({ bulan: blnNama, juz: blnJuz, pojok: blnPojok });
+                    }
+                }
+
+                const yanbuaMateri = findColValue(row, ['yanbuamateri', 'materiyanbua', 'yanbua']);
+                const yanbuaNilai = findColValue(row, ['yanbuanilai', 'nilaiyanbua']);
+                const akhlakSikap = findColValue(row, ['akhlaksikap', 'sikap', 'kelakuan', 'kelakuansikap']) || '-';
+                const akhlakKerajinan = findColValue(row, ['akhlakkerajinan', 'kerajinan']) || '-';
+                const akhlakKerapian = findColValue(row, ['akhlakkerapian', 'kerapian']) || '-';
 
                 parsedMailingRecords.push({
                     idSantri: finalId,
@@ -1667,10 +1721,11 @@
                     juzAkhir,
                     pojokAkhir,
                     juzDetails,
-                    hasilMulaiJuz: findColValue(row, ['mulaijuz', 'hasilmulaijuz']),
-                    hasilMulaiPojok: findColValue(row, ['mulaipojok', 'hasilmulaipojok']),
-                    hasilSampaiJuz: findColValue(row, ['sampaijuz', 'hasilsampaijuz']),
-                    hasilSampaiPojok: findColValue(row, ['sampaipojok', 'hasilsampaipojok']),
+                    bulanan,
+                    hasilMulaiJuz: findColValue(row, ['hasilmulaijuz', 'mulaijuz']),
+                    hasilMulaiPojok: findColValue(row, ['hasilmulaipojok', 'mulaipojok']),
+                    hasilSampaiJuz: findColValue(row, ['hasilsampaijuz', 'sampaijuz']),
+                    hasilSampaiPojok: findColValue(row, ['hasilsampaipojok', 'sampaipojok']),
                     hasilCapaian: findColValue(row, ['capaianmateri', 'capaian', 'hasilcapaian']),
                     jmlJuzBelum: findColValue(row, ['jmljuzbelum', 'jumlahjuzbelum', 'juzbelum']) || '0',
                     ketJuzBelum: findColValue(row, ['ketjuzbelum', 'keteranganjuzbelum']),
@@ -1679,12 +1734,12 @@
                     akhlakSikap,
                     akhlakKerajinan,
                     akhlakKerapian,
-                    keaktifanSakit: findColValue(row, ['sakit', 'sakitizin', 'keaktifansakit']),
+                    keaktifanSakit: findColValue(row, ['sakitizin', 'sakit', 'keaktifansakit']),
                     keaktifanTdkSetor: findColValue(row, ['tidaksetor', 'tdksetor', 'keaktifantdksetor']),
-                    keaktifanTanpaKet: findColValue(row, ['tanpaket', 'tanpaketerangan', 'keaktifantanpaket']),
-                    keaktifanEfektif: findColValue(row, ['efektif', 'pertemuanefektif', 'keaktifanefektif']),
-                    targetKetText: findColValue(row, ['targetziadah', 'targetkettext', 'target']),
-                    targetStatus: findColValue(row, ['statustarget', 'targetstatus']),
+                    keaktifanTanpaKet: findColValue(row, ['tanpaketerangan', 'tanpaket', 'keaktifantanpaket']),
+                    keaktifanEfektif: findColValue(row, ['pertemuanefektif', 'efektif', 'keaktifanefektif']),
+                    targetKetText: findColValue(row, ['targetketerangan', 'targetziadah', 'targetkettext', 'target']),
+                    targetStatus: findColValue(row, ['targetstatus', 'statustarget']),
                     nasihatText: findColValue(row, ['nasihat', 'nasihatnasihat', 'nasihattext'])
                 });
             });
